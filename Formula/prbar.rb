@@ -1,8 +1,8 @@
 class Prbar < Formula
   desc "Menu bar app for your open GitHub PRs and the AI agents working on them"
   homepage "https://github.com/emilskovmand/prbar"
-  url "https://github.com/emilskovmand/prbar/archive/refs/tags/v0.1.46.tar.gz"
-  sha256 "fefbedf538bfa60f718469c8b0147044c9b19325bb44df4394cbb242f9ea0e1b"
+  url "https://github.com/emilskovmand/prbar/archive/refs/tags/v0.1.47.tar.gz"
+  sha256 "f0ec602914e3b85d0206785b56db444387c3394fb50949e7b9e1abcdb89f95ed"
   head "https://github.com/emilskovmand/prbar.git", branch: "main"
 
   depends_on "gh"
@@ -18,7 +18,9 @@ class Prbar < Formula
     cp "Resources/Info.plist", app/"Contents/Info.plist"
     # PRBar compares this against the newest release tag to offer in-app updates.
     system "/usr/libexec/PlistBuddy", "-c", "Set :CFBundleShortVersionString #{version}", app/"Contents/Info.plist"
-    system "codesign", "--force", "--sign", "-", app
+    # Required to match only the bundle id, so macOS keeps PRBar's Accessibility and Automation
+    # permissions across updates instead of tying them to one build's hash.
+    system "codesign", "--force", "--sign", "-", "-r=designated => identifier \"dk.blissbudget.prbar\"", app
 
     # `prbar --dump` prints what the panel would show.
     bin.install_symlink app/"Contents/MacOS/PRBar" => "prbar"
