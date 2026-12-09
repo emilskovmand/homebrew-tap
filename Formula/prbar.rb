@@ -18,9 +18,7 @@ class Prbar < Formula
     cp "Resources/Info.plist", app/"Contents/Info.plist"
     # PRBar compares this against the newest release tag to offer in-app updates.
     system "/usr/libexec/PlistBuddy", "-c", "Set :CFBundleShortVersionString #{version}", app/"Contents/Info.plist"
-    # Required to match only the bundle id, so macOS keeps PRBar's Accessibility and Automation
-    # permissions across updates instead of tying them to one build's hash.
-    system "codesign", "--force", "--sign", "-", "-r=designated => identifier \"dk.blissbudget.prbar\"", app
+    system "codesign", "--force", "--sign", "-", app
 
     # `prbar --dump` prints what the panel would show.
     bin.install_symlink app/"Contents/MacOS/PRBar" => "prbar"
