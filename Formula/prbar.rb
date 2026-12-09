@@ -1,8 +1,8 @@
 class Prbar < Formula
   desc "Menu bar app for your open GitHub PRs and the AI agents working on them"
   homepage "https://github.com/emilskovmand/prbar"
-  url "https://github.com/emilskovmand/prbar/archive/refs/tags/v0.1.45.tar.gz"
-  sha256 "d8a0bdd8d41c8944a2813df64769babcafe9d67a1b662dcc0dd3fda34ee1b8a5"
+  url "https://github.com/emilskovmand/prbar/archive/refs/tags/v0.1.46.tar.gz"
+  sha256 "fefbedf538bfa60f718469c8b0147044c9b19325bb44df4394cbb242f9ea0e1b"
   head "https://github.com/emilskovmand/prbar.git", branch: "main"
 
   depends_on "gh"
